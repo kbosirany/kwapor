@@ -17,6 +17,8 @@ from streamlit_folium import st_folium
 
 from kwapor.crops import CROPS
 from kwapor.report import SeasonReport, season_report, write_excel
+from kwapor.seasons import finished_seasons
+from kwapor.wapor import FIRST_MONTH
 from kwapor.zones import read_zone
 
 ERRORS = (ValueError, OSError, DataSourceError)
@@ -66,8 +68,8 @@ def choose_area() -> tuple[str, bytes, str] | None:
         crop_name = AREAS[area]
         path = Path(__file__).parent / "areas" / f"tadla_{crop_name}.zip"
         st.caption(
-            "Plots of the 2015-2016 crop map. Another crop may have been "
-            "grown there in other seasons."
+            "Where this crop was grown when the plots were mapped, before "
+            "the WaPOR data. Another crop may have replaced it since."
         )
         return path.name, path.read_bytes(), crop_name
 
@@ -83,6 +85,15 @@ def choose_area() -> tuple[str, bytes, str] | None:
     return uploaded.name, uploaded.getvalue(), crop_name
 
 
+def choose_season(crop_name: str) -> int:
+    """Return the start year of a season that is over."""
+    return st.selectbox(
+        f"Season (WaPOR data start in {FIRST_MONTH[:4]})",
+        finished_seasons(CROPS[crop_name], FIRST_MONTH, date.today()),
+        format_func=season_name,
+    )
+
+
 def show_map(zone: BaseGeometry) -> None:
     west, south, east, north = zone.bounds
 
@@ -96,8 +107,12 @@ def show_map(zone: BaseGeometry) -> None:
     )
 
 
+def season_name(start_year: int) -> str:
+    return f"{start_year}-{start_year + 1}"
+
+
 def show_report(report: SeasonReport) -> None:
-    season = f"{report.start_year}-{report.start_year + 1}"
+    season = season_name(report.start_year)
     st.subheader(f"{report.crop_name}, {season}")
 
     if CROPS[report.crop_name].warning:
@@ -135,18 +150,10 @@ def main() -> None:
     st.write("Water consumption, yield and water productivity, from WaPOR.")
 
     area = choose_area()
-    start_year = st.number_input(
-        "Year of the first month",
-        min_value=2018,
-        max_value=date.today().year,
-        # The last season that is complete whatever the crop and the date
-        value=date.today().year - 2,
-    )
-
     if area is None:
         return
 
-    inputs = (*area, start_year)
+    inputs = (*area, choose_season(area[2]))
 
     try:
         show_map(load_zone(*inputs[:2]))

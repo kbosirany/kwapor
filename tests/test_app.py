@@ -50,8 +50,15 @@ def test_ready_made_areas_are_computed_with_their_crop(app, crop):
     assert not app.error
     assert app.subheader[0].value.startswith(f"{crop}, ")
 
-    # The crop cannot be changed
-    assert len(app.selectbox) == 1
+    # Study area and season only: the crop cannot be changed
+    assert len(app.selectbox) == 2
+
+
+def test_seasons_are_named_and_start_with_the_data(app):
+    season = app.selectbox[1]
+
+    assert "2018" in season.label
+    assert season.options[-1] == "2018-2019"
 
 
 def test_own_file_is_asked_for(app):
@@ -64,7 +71,7 @@ def test_own_file_is_asked_for(app):
 def test_results_are_those_of_the_command_line(app, tmp_path, capsys):
     upload(app, tmp_path, box(0, 0, 1, 1))
     app.selectbox[1].set_value("cereals")
-    app.number_input[0].set_value(2020)
+    app.selectbox[2].set_value(2020)
     app.button[0].click().run()
 
     zone = str(tmp_path / "zone.geojson")

@@ -26,8 +26,9 @@ uv run --extra app kwapor app
 ```
 
 It runs on this computer only. Four study areas are ready to use: the plots of
-each crop in a sector of the Tadla, from the 2015-2016 crop map. Your own zone
-is a zipped shapefile, a GeoJSON or a GeoPackage. The map background comes from
+each crop in a sector of the Tadla, as mapped in 2015-2016. Your own zone is a
+zipped shapefile, a GeoJSON or a GeoPackage. The list of seasons goes from
+2018-2019 to the last one that is over. The map background comes from
 OpenStreetMap. Stop the application with Ctrl+C.
 
 The formulas also work alone:
