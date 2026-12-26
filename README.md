@@ -50,3 +50,12 @@ productivity = water_productivity(yield_kg_ha, aeti=900)  # aeti in mm
 ```shell
 uv run pytest
 ```
+
+## Licence
+
+[AGPL](LICENSE), version 3 or later: a modified version that is distributed, or
+offered over a network, must stay free and share its source.
+
+`old/V0/modules` is third-party code, from
+[WAPORWP](https://github.com/wateraccounting/WAPORWP) (GPL-3.0). The package
+does not use it. WaPOR data belong to the FAO and have their own terms.

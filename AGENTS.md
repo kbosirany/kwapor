@@ -45,6 +45,8 @@ results.
   (Tadla sector, crop map 2015-2016, thesis chapter VI) and set the crop. The
   whole areas of 2022 (Oum Er Rbia basin, Tadla, Haouz, Doukkala) are left out:
   a yield would treat all their land as one crop (#15)
+- 2026-12-26: the licence is the AGPL, version 3 or later, as in the R packages
+  of the author (#17)
 
 ## Comparison with 2022 (WaPOR v2)
 
