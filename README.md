@@ -47,9 +47,20 @@ productivity = water_productivity(yield_kg_ha, aeti=900)  # aeti in mm
 
 ## Development
 
+The environment is built by [uv](https://docs.astral.sh/uv/), which also
+downloads Python 3.15 if it is missing:
+
 ```shell
+uv sync
 uv run pytest
 ```
+
+`.venv` is not versioned: `uv sync` builds it again at any time. There is no
+`requirements.txt`, two versioned files replace it:
+
+- `pyproject.toml` lists the direct dependencies and their minimum versions
+- `uv.lock` holds the exact version of every package. uv maintains it: do not
+  edit it by hand
 
 ## Licence
 
