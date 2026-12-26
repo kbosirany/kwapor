@@ -28,9 +28,9 @@ kwapor = "kwapor.cli:main"
 [dependency-groups]
 dev = ["kwapor[app]", "pytest>=8"]
 
-# The 2022 notebooks and the editor files stay in the repository only
+# The 2022 notebooks stay in the repository only
 [tool.hatch.build.targets.sdist]
-exclude = ["/old", "/main.py", "/.idea"]
+exclude = ["/old"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
