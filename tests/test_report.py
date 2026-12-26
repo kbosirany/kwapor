@@ -12,12 +12,16 @@ MONTHLY_NPP = [[100.0, 100.0]]  # gC/m2
 
 
 @pytest.fixture
-def cereals(monkeypatch):
+def fake_wapor(monkeypatch):
     def fake_read_months(layer, months, zone):
         values = MONTHLY_AETI if layer == AETI else MONTHLY_NPP
         return np.stack([np.array(values)] * len(months))
 
     monkeypatch.setattr(report_module, "read_months", fake_read_months)
+
+
+@pytest.fixture
+def cereals(fake_wapor):
     return season_report(zone=None, crop_name="cereals", start_year=2020)
 
 
@@ -48,3 +52,18 @@ def test_excel_file_holds_results_parameters_and_months(cereals, tmp_path):
     assert months[0] == ("month", "aeti_mm", "npp_gc_m2")
     assert months[1] == ("2020-11", 75, 100)
     assert len(months) == 1 + 7
+    assert "warning" not in results
+
+
+def test_excel_file_warns_next_to_the_citrus_results(fake_wapor, tmp_path):
+    path = tmp_path / "citrus.xlsx"
+    write_excel(season_report(None, "citrus", 2020), path)
+
+    workbook = openpyxl.load_workbook(path)
+    results = dict(workbook["results"].iter_rows(min_row=2, values_only=True))
+    parameters = dict(
+        workbook["parameters"].iter_rows(min_row=2, values_only=True)
+    )
+
+    assert results["warning"].startswith("Do not use the yield")
+    assert "warning" not in parameters

@@ -63,7 +63,9 @@ they are approximate.
 | Alfalfa | 52 | 49 | 25 to 60 |
 
 - Citrus is about half of the field yields: do not use its yield. Matching them
-  would need a harvest index of 0.40, above the published range (0.15 to 0.35)
+  would need a harvest index of 0.40, above the published range (0.15 to 0.35).
+  `Crop.warning` tells the user, on screen and in the Excel file (#11).
+  Remove it only when the yield is explained
 - Alfalfa, second check: 13.8 kg of dry matter per ha and mm, against 16.0 in a
   field trial in the Tadla (Bouazzama et al. 2015, 23.2 t/ha for 1450 mm)
 

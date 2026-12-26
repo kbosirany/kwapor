@@ -63,6 +63,8 @@ def season_report(
 
 def write_excel(report: SeasonReport, path: str | Path) -> None:
     """Write the report, with the parameters needed to compute it again."""
+    crop = CROPS[report.crop_name]
+
     results = {
         "crop": report.crop_name,
         "season": f"{report.start_year}-{report.start_year + 1}",
@@ -72,10 +74,12 @@ def write_excel(report: SeasonReport, path: str | Path) -> None:
         "water_productivity_kg_m3": report.water_productivity_kg_m3,
     }
 
-    parameters = {
-        "source": f"WaPOR v3, {AETI} and {NPP}",
-        **asdict(CROPS[report.crop_name]),
-    }
+    parameters = {"source": f"WaPOR v3, {AETI} and {NPP}", **asdict(crop)}
+
+    # The warning goes next to the results, not among the parameters
+    warning = parameters.pop("warning")
+    if warning:
+        results["warning"] = warning
 
     with pd.ExcelWriter(path, engine="openpyxl") as workbook:
         for sheet, content in (
