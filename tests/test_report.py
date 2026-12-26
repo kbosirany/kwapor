@@ -23,12 +23,12 @@ def cereals(monkeypatch):
 
 def test_season_matches_hand_calculation(cereals):
     # AETI: 350 and 700 mm. NPP: 700 gC/m2 on both pixels
-    # Yield: 700 x 22.222 x 0.65 x 0.3 / 0.85 = 3568.592 kg/ha
-    # Productivity: 3568.592 / 3500 = 1.019598 and / 7000 = 0.509799
+    # Yield: 700 x 22.222 x 0.65 x 0.45 / 0.85 = 5352.888 kg/ha
+    # Productivity: 5352.888 / 3500 = 1.529397 and / 7000 = 0.764698
     assert cereals.pixels == 2
     assert cereals.water_consumption_mm == pytest.approx(525)
-    assert cereals.yield_kg_ha == pytest.approx(3568.592)
-    assert cereals.water_productivity_kg_m3 == pytest.approx(0.764698, rel=1e-5)
+    assert cereals.yield_kg_ha == pytest.approx(5352.888)
+    assert cereals.water_productivity_kg_m3 == pytest.approx(1.147048, rel=1e-5)
 
 
 def test_excel_file_holds_results_parameters_and_months(cereals, tmp_path):
@@ -44,7 +44,7 @@ def test_excel_file_holds_results_parameters_and_months(cereals, tmp_path):
 
     assert results["season"] == "2020-2021"
     assert results["water_consumption_mm"] == pytest.approx(525)
-    assert parameters["harvest_index"] == 0.3
+    assert parameters["harvest_index"] == 0.45
     assert months[0] == ("month", "aeti_mm", "npp_gc_m2")
     assert months[1] == ("2020-11", 75, 100)
     assert len(months) == 1 + 7
