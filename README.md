@@ -4,9 +4,7 @@ Computes the water consumption, yield and water productivity of a crop over
 an area, from the [WaPOR](https://www.fao.org/in-action/remote-sensing-for-water-productivity/)
 data of the FAO.
 
-Under construction: the calculations, the reading of WaPOR v3 and the command
-line are in place. A light map comes last. The original 2022 notebooks are in
-`old/`.
+The original 2022 notebooks are in `old/`.
 
 ## Example
 
@@ -20,6 +18,15 @@ uv run kwapor run --zone old/V0/data/Assolement_projected/Agrumes.shp \
 
 `--output` is optional. The file holds the results, the monthly values and the
 crop parameters. Crops: `alfalfa`, `cereals`, `citrus`, `sugar_beet`.
+
+The same from a web page, with a map of the zone:
+
+```shell
+uv run --extra app kwapor app
+```
+
+It runs on this computer only. The zone is a zipped shapefile, a GeoJSON or a
+GeoPackage. The map background comes from OpenStreetMap. Stop it with Ctrl+C.
 
 The formulas also work alone:
 

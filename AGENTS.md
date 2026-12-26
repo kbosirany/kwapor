@@ -34,6 +34,13 @@ results.
   an error. It never blocks (#7)
 - 2026-12-26: the Excel file holds the crop parameters used, so that a result
   can be computed again (#7)
+- 2026-12-26: the map interface is a local web application, in Streamlit and
+  Folium. A notebook runs out of order and is hard to test, an exported page
+  cannot compute. Streamlit has the fewest dependencies of the tools compared
+  (#15)
+- 2026-12-26: the application is optional (extra `app`), listens on this
+  computer only and sends no usage statistics. `app.py` holds no calculation
+  (#15)
 
 ## Comparison with 2022 (WaPOR v2)
 
@@ -82,5 +89,9 @@ they are approximate.
 `uv run pytest` (no network). When reading changes, also run the README example
 and compare it with the table above
 
+When `app.py` changes, also start `uv run kwapor app` and compute one season
+
 The `tests` workflow runs the same tests on Linux, Windows and macOS, for each
-pull request and each push to `dev` or `main`
+pull request and each push to `dev` or `main`. The ruleset "dev and main" on
+GitHub requires its six checks by name: when the systems or the Python versions
+of the workflow change, change the ruleset too

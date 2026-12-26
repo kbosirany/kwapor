@@ -1,7 +1,13 @@
-"""Command line: kwapor run --zone FILE --crop NAME --start-year YEAR."""
+"""Command line.
+
+kwapor run --zone FILE --crop NAME --start-year YEAR
+kwapor app
+"""
 
 import argparse
+import importlib.util
 import logging
+import subprocess
 import sys
 from pathlib import Path
 
@@ -29,12 +35,45 @@ def build_parser() -> argparse.ArgumentParser:
     )
     run.add_argument("--output", type=Path, help="Excel file (.xlsx) to write")
 
+    commands.add_parser("app", help="open the local web application")
+
     return parser
+
+
+def start_app() -> int:
+    """Run the web application until the user stops it (Ctrl+C)."""
+    modules = ("folium", "streamlit", "streamlit_folium")
+    if not all(importlib.util.find_spec(name) for name in modules):
+        print(
+            "kwapor: the application is not installed, add the extra "
+            '"app" (uv sync --extra app)',
+            file=sys.stderr,
+        )
+        return 1
+
+    command = [
+        sys.executable, "-m", "streamlit", "run",
+        str(Path(__file__).with_name("app.py")),
+        # Reachable from this computer only, nothing sent to Streamlit
+        "--server.address=localhost",
+        "--browser.gatherUsageStats=false",
+        "--server.showEmailPrompt=false",
+        # No "Deploy" button
+        "--client.toolbarMode=minimal",
+    ]
+
+    try:
+        return subprocess.run(command).returncode
+    except KeyboardInterrupt:
+        return 0
 
 
 def main(arguments: list[str] | None = None) -> int:
     parser = build_parser()
     options = parser.parse_args(arguments)
+
+    if options.command == "app":
+        return start_app()
 
     # Checked before the reading, which takes about a minute
     if options.output and options.output.suffix != ".xlsx":
