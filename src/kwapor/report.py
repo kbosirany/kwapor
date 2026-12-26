@@ -2,6 +2,7 @@
 
 from dataclasses import asdict, dataclass
 from pathlib import Path
+from typing import BinaryIO
 
 import numpy as np
 import pandas as pd
@@ -61,7 +62,7 @@ def season_report(
     )
 
 
-def write_excel(report: SeasonReport, path: str | Path) -> None:
+def write_excel(report: SeasonReport, path: str | Path | BinaryIO) -> None:
     """Write the report, with the parameters needed to compute it again."""
     crop = CROPS[report.crop_name]
 
