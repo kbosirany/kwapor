@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+dist/
+
+# Notebooks and editors
+.ipynb_checkpoints/
+desktop.ini
+
+# Secrets and downloaded rasters
+.env
+*token*
+*.tif
