@@ -27,15 +27,20 @@ results.
 - 2026-12-26: rasters are read remotely with `rasterio`, over the zone only.
   No Earth Engine, no account (#3)
 - 2026-12-26: a pixel belongs to the zone if its centre is inside (#3)
+- 2026-12-26: a remote read is limited in time and tried again, then fails with
+  an error. It never blocks (#7)
+- 2026-12-26: the Excel file holds the crop parameters used, so that a result
+  can be computed again (#7)
 
 ## Comparison with 2022 (WaPOR v2)
 
-Citrus zone, AETI per season, checked on 2026-12-26 (#3):
+AETI per season, checked on 2026-12-26 (#3, #7):
 
 | Season | 2022, v2 | Now, v3 | v3, weighted by area |
 | --- | --- | --- | --- |
-| 2019-2020 | 1071 mm | 1010 mm | 1004 mm |
-| 2020-2021 | 909 mm | 916 mm | 909 mm |
+| Citrus 2019-2020 | 1071 mm | 1010 mm | 1004 mm |
+| Citrus 2020-2021 | 909 mm | 916 mm | 909 mm |
+| Cereals 2020-2021 | 430 mm | 423 mm | not computed |
 
 The totals agree within 6 %, but single months differ by up to 36 %: lower in
 winter, higher in June. Do not mix v2 and v3 months in one series.

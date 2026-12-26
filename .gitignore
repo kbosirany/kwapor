@@ -13,3 +13,6 @@ desktop.ini
 .env
 *token*
 *.tif
+
+# Reports of kwapor run, at the root only
+/*.xlsx
