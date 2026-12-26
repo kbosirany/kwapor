@@ -8,6 +8,7 @@ from shapely.geometry import Point, box
 from streamlit.testing.v1 import AppTest
 
 from kwapor import cli, report
+from kwapor.crops import CROPS
 
 APP = Path(cli.__file__).with_name("app.py")
 
@@ -25,24 +26,44 @@ def app(monkeypatch):
 
 
 def upload(app, tmp_path, shape):
+    app.selectbox[0].set_value("My own file").run()
+
     path = tmp_path / "zone.geojson"
     gpd.GeoDataFrame(geometry=[shape], crs="EPSG:4326").to_file(path)
     file = (path.name, path.read_bytes(), "application/geo+json")
     return app.file_uploader[0].set_value(file).run()
 
 
-def test_nothing_is_computed_before_the_button(app, tmp_path):
-    assert not app.button
-
-    upload(app, tmp_path, box(0, 0, 1, 1))
+def test_nothing_is_computed_before_the_button(app):
+    assert app.button
 
     assert not app.exception
     assert not app.metric
 
 
+@pytest.mark.parametrize("crop", sorted(CROPS))
+def test_ready_made_areas_are_computed_with_their_crop(app, crop):
+    app.selectbox[0].set_value(f"Tadla, {crop} plots").run()
+    app.button[0].click().run()
+
+    assert not app.exception
+    assert not app.error
+    assert app.subheader[0].value.startswith(f"{crop}, ")
+
+    # The crop cannot be changed
+    assert len(app.selectbox) == 1
+
+
+def test_own_file_is_asked_for(app):
+    app.selectbox[0].set_value("My own file").run()
+
+    assert len(app.file_uploader) == 1
+    assert not app.button
+
+
 def test_results_are_those_of_the_command_line(app, tmp_path, capsys):
     upload(app, tmp_path, box(0, 0, 1, 1))
-    app.selectbox[0].set_value("cereals")
+    app.selectbox[1].set_value("cereals")
     app.number_input[0].set_value(2020)
     app.button[0].click().run()
 
@@ -62,12 +83,12 @@ def test_results_are_those_of_the_command_line(app, tmp_path, capsys):
 
 def test_citrus_warns_and_other_inputs_hide_the_results(app, tmp_path):
     upload(app, tmp_path, box(0, 0, 1, 1))
-    app.selectbox[0].set_value("citrus")
+    app.selectbox[1].set_value("citrus")
     app.button[0].click().run()
 
     assert app.warning[0].value.startswith("Do not use the yield")
 
-    app.selectbox[0].set_value("cereals").run()
+    app.selectbox[1].set_value("cereals").run()
 
     assert not app.metric
 

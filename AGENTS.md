@@ -41,6 +41,10 @@ results.
 - 2026-12-26: the application is optional (extra `app`), listens on this
   computer only and sends no usage statistics. `app.py` holds no calculation
   (#15)
+- 2026-12-26: the ready-made areas of the application are the plots of one crop
+  (Tadla sector, crop map 2015-2016, thesis chapter VI) and set the crop. The
+  whole areas of 2022 (Oum Er Rbia basin, Tadla, Haouz, Doukkala) are left out:
+  a yield would treat all their land as one crop (#15)
 
 ## Comparison with 2022 (WaPOR v2)
 

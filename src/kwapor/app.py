@@ -21,6 +21,13 @@ from kwapor.zones import read_zone
 
 ERRORS = (ValueError, OSError, DataSourceError)
 
+# Plots of each crop in a sector of the Tadla irrigated area, from the crop map
+# 2015-2016 of the 2022 thesis
+AREAS = {
+    f"Tadla, {crop_name} plots": crop_name for crop_name in sorted(CROPS)
+}
+OWN_FILE = "My own file"
+
 
 # Streamlit runs this file again at each click: the cache keeps what was
 # already read
@@ -48,6 +55,32 @@ def compute(
     file_name: str, content: bytes, crop_name: str, start_year: int
 ) -> SeasonReport:
     return season_report(load_zone(file_name, content), crop_name, start_year)
+
+
+def choose_area() -> tuple[str, bytes, str] | None:
+    """Return the name and content of the zone file, and the crop."""
+    area = st.selectbox("Study area", [*AREAS, OWN_FILE])
+
+    # The plots of a crop are only valid for this crop
+    if area in AREAS:
+        crop_name = AREAS[area]
+        path = Path(__file__).parent / "areas" / f"tadla_{crop_name}.zip"
+        st.caption(
+            "Plots of the 2015-2016 crop map. Another crop may have been "
+            "grown there in other seasons."
+        )
+        return path.name, path.read_bytes(), crop_name
+
+    uploaded = st.file_uploader(
+        "Zone (zipped shapefile, GeoJSON or GeoPackage)",
+        type=["zip", "geojson", "gpkg"],
+    )
+    crop_name = st.selectbox("Crop", sorted(CROPS))
+
+    if uploaded is None:
+        return None
+
+    return uploaded.name, uploaded.getvalue(), crop_name
 
 
 def show_map(zone: BaseGeometry) -> None:
@@ -101,11 +134,7 @@ def main() -> None:
     st.title("kwapor")
     st.write("Water consumption, yield and water productivity, from WaPOR.")
 
-    uploaded = st.file_uploader(
-        "Zone (zipped shapefile, GeoJSON or GeoPackage)",
-        type=["zip", "geojson", "gpkg"],
-    )
-    crop_name = st.selectbox("Crop", sorted(CROPS))
+    area = choose_area()
     start_year = st.number_input(
         "Year of the first month",
         min_value=2018,
@@ -114,10 +143,10 @@ def main() -> None:
         value=date.today().year - 2,
     )
 
-    if uploaded is None:
+    if area is None:
         return
 
-    inputs = (uploaded.name, uploaded.getvalue(), crop_name, start_year)
+    inputs = (*area, start_year)
 
     try:
         show_map(load_zone(*inputs[:2]))

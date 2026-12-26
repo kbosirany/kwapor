@@ -25,8 +25,10 @@ The same from a web page, with a map of the zone:
 uv run --extra app kwapor app
 ```
 
-It runs on this computer only. The zone is a zipped shapefile, a GeoJSON or a
-GeoPackage. The map background comes from OpenStreetMap. Stop it with Ctrl+C.
+It runs on this computer only. Four study areas are ready to use: the plots of
+each crop in a sector of the Tadla, from the 2015-2016 crop map. Your own zone
+is a zipped shapefile, a GeoJSON or a GeoPackage. The map background comes from
+OpenStreetMap. Stop the application with Ctrl+C.
 
 The formulas also work alone:
 
