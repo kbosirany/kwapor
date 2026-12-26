@@ -21,7 +21,10 @@ results.
 - 2026-12-26: the light use efficiency correction is 1.0 for C3 crops, not the
   2.49 of the 2022 notebooks. Source: IHE Delft validation exercise,
   https://ocw.un-ihe.org/mod/resource/view.php?id=20003
-  To confirm against the 2022 thesis
+  Confirmed by the 2022 thesis (p. 5 and 28): WaPOR already applies its light
+  use efficiency (2.49 in v1, 2.7 in v2) when it computes the NPP
+- 2026-12-26: crop parameters are published values, cited in `crops.py`. They
+  are never adjusted to match observed yields (#9)
 - 2026-12-26: no code is copied from `old/V0/modules`. It comes from
   https://github.com/wateraccounting/WAPORWP (GPL-3.0)
 - 2026-12-26: rasters are read remotely with `rasterio`, over the zone only.
@@ -44,6 +47,25 @@ AETI per season, checked on 2026-12-26 (#3, #7):
 
 The totals agree within 6 %, but single months differ by up to 36 %: lower in
 winter, higher in June. Do not mix v2 and v3 months in one series.
+
+## Comparison with field yields (Tadla)
+
+Fresh yields in t/ha, checked on 2026-12-26 (#9). Season 2015-2016 is the NPP
+of the 2022 thesis (WaPOR v2) with the present parameters. The field values are
+read on figure 51 of the thesis (Laguig 2014; Charkaoui and Filali 2014), so
+they are approximate.
+
+| Crop | 2015-2016 | 2020-2021 | Field |
+| --- | --- | --- | --- |
+| Citrus | 16.5 | 17.3 | 30 to 37 |
+| Cereals | 5.4 | 4.8 | 5 to 7 |
+| Sugar beet | 55 | 51 | 64 to 81 |
+| Alfalfa | 52 | 49 | 25 to 60 |
+
+- Citrus is about half of the field yields: do not use its yield. Matching them
+  would need a harvest index of 0.40, above the published range (0.15 to 0.35)
+- Alfalfa, second check: 13.8 kg of dry matter per ha and mm, against 16.0 in a
+  field trial in the Tadla (Bouazzama et al. 2015, 23.2 t/ha for 1450 mm)
 
 ## Contracts
 
