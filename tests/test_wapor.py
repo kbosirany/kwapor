@@ -1,3 +1,6 @@
+import socket
+import time
+
 import numpy as np
 import pytest
 import rasterio
@@ -70,3 +73,20 @@ def test_zone_without_data_is_refused(raster, monkeypatch):
 
     with pytest.raises(ValueError, match="no data"):
         wapor.read_months(wapor.AETI, ["2020-01"], box(1, 0, 2, 1))
+
+
+def test_silent_server_does_not_block_the_reading(monkeypatch):
+    # The server accepts the connection and never answers
+    with socket.create_server(("127.0.0.1", 0)) as server:
+        port = server.getsockname()[1]
+        url = f"http://127.0.0.1:{port}/raster.tif"
+
+        monkeypatch.setattr(wapor, "RASTER_URL", url)
+        monkeypatch.setitem(wapor.GDAL_OPTIONS, "GDAL_HTTP_TIMEOUT", 1)
+        monkeypatch.setitem(wapor.GDAL_OPTIONS, "GDAL_HTTP_MAX_RETRY", 0)
+
+        start = time.monotonic()
+        with pytest.raises(OSError, match="cannot read L2-AETI-M for 2020-01"):
+            wapor.read_months(wapor.AETI, ["2020-01"], box(0, 0, 1, 1))
+
+        assert time.monotonic() - start < 10

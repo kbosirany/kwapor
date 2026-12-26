@@ -8,7 +8,16 @@ version = "0.1.0.dev0"
 description = "Crop water consumption, yield and water productivity from WaPOR"
 readme = "README.md"
 requires-python = ">=3.11"
-dependencies = ["geopandas>=1.0", "numpy>=1.26", "rasterio>=1.4"]
+dependencies = [
+    "geopandas>=1.0",
+    "numpy>=1.26",
+    "openpyxl>=3.1",
+    "pandas>=2.2",
+    "rasterio>=1.4",
+]
+
+[project.scripts]
+kwapor = "kwapor.cli:main"
 
 [dependency-groups]
 dev = ["pytest>=8"]

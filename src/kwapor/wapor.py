@@ -4,8 +4,11 @@ Catalogue:
 https://data.apps.fao.org/gismgr/api/v2/catalog/workspaces/WAPOR-3/mapsets
 """
 
+import logging
+
 import numpy as np
 import rasterio
+import rasterio.errors
 from rasterio.mask import mask
 from shapely.geometry.base import BaseGeometry
 
@@ -21,6 +24,18 @@ RASTER_URL = (
     "MAPSET/{layer}/WAPOR-3.{layer}.{month}.tif"
 )
 
+# Read options of GDAL. A stalled request is dropped and tried again, instead
+# of blocking for ever. Times in seconds
+GDAL_OPTIONS = {
+    "GDAL_DISABLE_READDIR_ON_OPEN": "EMPTY_DIR",  # no remote folder listing
+    "GDAL_HTTP_CONNECTTIMEOUT": 10,
+    "GDAL_HTTP_TIMEOUT": 30,
+    "GDAL_HTTP_MAX_RETRY": 3,
+    "GDAL_HTTP_RETRY_DELAY": 1,
+}
+
+logger = logging.getLogger(__name__)
+
 
 def read_raster(path: str, zone: BaseGeometry) -> np.ndarray:
     """Return the pixels whose centre is in the zone, NaN elsewhere.
@@ -28,8 +43,7 @@ def read_raster(path: str, zone: BaseGeometry) -> np.ndarray:
     The scale factor stored in the raster is applied. The zone is in the
     coordinate system of the raster (EPSG:4326 for WaPOR).
     """
-    # Without this option, GDAL tries to list the remote folder
-    with rasterio.Env(GDAL_DISABLE_READDIR_ON_OPEN="EMPTY_DIR"):
+    with rasterio.Env(**GDAL_OPTIONS):
         with rasterio.open(path) as raster:
             pixels, _ = mask(raster, [zone], crop=True, filled=False)
             values = pixels[0].astype(float).filled(np.nan)
@@ -47,12 +61,24 @@ def read_months(
     if min(months) < FIRST_MONTH:
         raise ValueError(f"WaPOR v3 level 2 starts in {FIRST_MONTH}")
 
-    urls = [RASTER_URL.format(layer=layer, month=month) for month in months]
+    rasters = []
 
     # One after the other: reading in threads was not faster (2026-12-26)
-    rasters = np.stack([read_raster(url, zone) for url in urls])
+    for month in months:
+        logger.info("Reading %s %s", layer, month)
+        url = RASTER_URL.format(layer=layer, month=month)
 
-    if np.isnan(rasters).all():
-        raise ValueError(f"{layer} has no data in this zone")
+        try:
+            raster = read_raster(url, zone)
+        except rasterio.errors.RasterioIOError as error:
+            raise OSError(
+                f"cannot read {layer} for {month}, not published yet or "
+                f"network problem ({error})"
+            ) from error
 
-    return rasters
+        if np.isnan(raster).all():
+            raise ValueError(f"{layer} has no data in this zone for {month}")
+
+        rasters.append(raster)
+
+    return np.stack(rasters)
