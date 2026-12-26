@@ -45,6 +45,8 @@ results.
   (Tadla sector, crop map 2015-2016, thesis chapter VI) and set the crop. The
   whole areas of 2022 (Oum Er Rbia basin, Tadla, Haouz, Doukkala) are left out:
   a yield would treat all their land as one crop (#15)
+- 2026-12-26: only the latest Python release is supported and tested, 3.15 today
+  (#19). Lower `requires-python` if a user cannot install it
 - 2026-12-26: the licence is the AGPL, version 3 or later, as in the R packages
   of the author (#17)
 
@@ -99,5 +101,5 @@ When `app.py` changes, also start `uv run kwapor app` and compute one season
 
 The `tests` workflow runs the same tests on Linux, Windows and macOS, for each
 pull request and each push to `dev` or `main`. The ruleset "dev and main" on
-GitHub requires its six checks by name: when the systems or the Python versions
+GitHub requires its checks by name: when the systems or the Python versions
 of the workflow change, change the ruleset too
