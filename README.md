@@ -67,6 +67,9 @@ uv run pytest
 [AGPL](LICENSE), version 3 or later: a modified version that is distributed, or
 offered over a network, must stay free and share its source.
 
+The plots in `src/kwapor/areas` come from the author's 2022 thesis. They are
+given as examples and are not covered by the AGPL.
+
 `old/V0/modules` is third-party code, from
 [WAPORWP](https://github.com/wateraccounting/WAPORWP) (GPL-3.0). The package
 does not use it. WaPOR data belong to the FAO and have their own terms.
