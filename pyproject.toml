@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "kwapor"
-version = "0.1.0.dev0"
+version = "0.1.0"
 description = "Crop water consumption, yield and water productivity from WaPOR"
 readme = "README.md"
 license = "AGPL-3.0-or-later"
@@ -27,6 +27,10 @@ kwapor = "kwapor.cli:main"
 
 [dependency-groups]
 dev = ["kwapor[app]", "pytest>=8"]
+
+# The 2022 notebooks and the editor files stay in the repository only
+[tool.hatch.build.targets.sdist]
+exclude = ["/old", "/main.py", "/.idea"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
