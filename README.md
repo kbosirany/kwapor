@@ -4,10 +4,19 @@ Computes the water consumption, yield and water productivity of a crop over
 an area, from the [WaPOR](https://www.fao.org/in-action/remote-sensing-for-water-productivity/)
 data of the FAO.
 
-Under construction: the crop parameters, seasons and formulas are in place;
-reading WaPOR data is next. The original 2022 notebooks are in `old/`.
+Under construction: the calculations and the reading of WaPOR v3 are in place;
+the command line is next. The original 2022 notebooks are in `old/`.
 
 ## Example
+
+Citrus season from September 2020 to August 2021, read from the public FAO
+files without an account (2018 onwards, about one minute):
+
+```shell
+uv run examples/season.py old/V0/data/Assolement_projected/Agrumes.shp citrus 2020
+```
+
+The formulas also work alone:
 
 ```python
 from kwapor.crops import CROPS
