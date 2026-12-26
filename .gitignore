@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+dist/
+
+# Notebooks and editors
+.ipynb_checkpoints/
+desktop.ini
+
+# Secrets and downloaded rasters
+.env
+*token*
+*.tif
+
+# Reports of kwapor run, at the root only
+/*.xlsx
