@@ -52,3 +52,6 @@ winter, higher in June. Do not mix v2 and v3 months in one series.
 
 `uv run pytest` (no network). When reading changes, also run the README example
 and compare it with the table above
+
+The `tests` workflow runs the same tests on Linux, Windows and macOS, for each
+pull request and each push to `dev` or `main`
