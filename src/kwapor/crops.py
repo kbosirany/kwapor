@@ -41,11 +41,23 @@ class Crop:
     # Ratio to the light use efficiency of a C3 crop (-): 1.0 for C3 crops [1]
     light_use_correction: float = 1.0
 
+    # Known limit of the results, shown to the user with them
+    warning: str = ""
+
 
 CROPS = {
     # Oranges [1], also used by [2] on an irrigated area in Egypt
     "citrus": Crop(
-        first_month=9, last_month=8, harvest_index=0.22, moisture_content=0.85
+        first_month=9,
+        last_month=8,
+        harvest_index=0.22,
+        moisture_content=0.85,
+        # Comparison in AGENTS.md
+        warning=(
+            "Do not use the yield and water productivity of citrus: the "
+            "yield is about half of those observed in the Tadla. "
+            "The water consumption is not affected."
+        ),
     ),
     # Harvest index: the whole above-ground part is cut [3]. Moisture: 0.75 to
     # 0.83 in the field [4], the 2022 value is kept. The yield is fresh forage,

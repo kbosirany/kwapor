@@ -63,4 +63,7 @@ def main(arguments: list[str] | None = None) -> int:
     print(f"Yield               {report.yield_kg_ha:.0f} kg/ha")
     print(f"Water productivity  {report.water_productivity_kg_m3:.2f} kg/m3")
 
+    if CROPS[options.crop].warning:
+        print(f"WARNING: {CROPS[options.crop].warning}")
+
     return 0
