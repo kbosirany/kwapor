@@ -12,7 +12,7 @@ Citrus season from September 2020 to August 2021, read from the public FAO
 files without an account (2018 onwards, about one minute):
 
 ```shell
-uv run kwapor run --zone old/V0/data/Assolement_projected/Agrumes.shp \
+uv run kwapor run --zone src/kwapor/areas/tadla_citrus.zip \
     --crop citrus --start-year 2020 --output citrus.xlsx
 ```
 
